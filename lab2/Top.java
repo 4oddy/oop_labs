@@ -4,8 +4,8 @@ public class Top {
   private boolean hasLongSleeves;
 
   public Top(String size, String material, boolean hasLongSleeves) {
-    this.size = size;
-    this.material = material;
+    setSize(size);
+    setMaterial(material);
     this.hasLongSleeves = hasLongSleeves;
   }
 
@@ -13,7 +13,10 @@ public class Top {
     return size;
   }
 
-  public void setSize(String size) {
+  public final void setSize(String size) {
+    if (size == null || size.isBlank()) {
+      throw new IllegalArgumentException("Размер должен быть указан");
+    }
     this.size = size;
   }
 
@@ -21,7 +24,10 @@ public class Top {
     return material;
   }
 
-  public void setMaterial(String material) {
+  public final void setMaterial(String material) {
+    if (material == null || material.isBlank()) {
+      throw new IllegalArgumentException("Материал должен быть указан");
+    }
     this.material = material;
   }
 

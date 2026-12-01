@@ -4,8 +4,8 @@ public class Trousers {
   private boolean hasLining;
 
   public Trousers(String size, String material, boolean hasLining) {
-    this.size = size;
-    this.material = material;
+    setSize(size);
+    setMaterial(material);
     this.hasLining = hasLining;
   }
 
@@ -13,7 +13,10 @@ public class Trousers {
     return size;
   }
 
-  public void setSize(String size) {
+  public final void setSize(String size) {
+    if (size == null || size.isBlank()) {
+      throw new IllegalArgumentException("Размер должен быть указан");
+    }
     this.size = size;
   }
 
@@ -21,7 +24,10 @@ public class Trousers {
     return material;
   }
 
-  public void setMaterial(String material) {
+  public final void setMaterial(String material) {
+    if (material == null || material.isBlank()) {
+      throw new IllegalArgumentException("Материал должен быть указан");
+    }
     this.material = material;
   }
 

@@ -4,16 +4,19 @@ public abstract class ClothingFactory {
   private String hatSize;
 
   protected ClothingFactory(String topSize, String trousersSize, String hatSize) {
-    this.topSize = topSize;
-    this.trousersSize = trousersSize;
-    this.hatSize = hatSize;
+    setTopSize(topSize);
+    setTrousersSize(trousersSize);
+    setHatSize(hatSize);
   }
 
   public String getTopSize() {
     return topSize;
   }
 
-  public void setTopSize(String topSize) {
+  public final void setTopSize(String topSize) {
+    if (topSize == null || topSize.isBlank()) {
+      throw new IllegalArgumentException("Размер должен быть указан");
+    }
     this.topSize = topSize;
   }
 
@@ -21,7 +24,10 @@ public abstract class ClothingFactory {
     return trousersSize;
   }
 
-  public void setTrousersSize(String trousersSize) {
+  public final void setTrousersSize(String trousersSize) {
+    if (trousersSize == null || trousersSize.isBlank()) {
+      throw new IllegalArgumentException("Размер должен быть указан");
+    }
     this.trousersSize = trousersSize;
   }
 
@@ -29,7 +35,10 @@ public abstract class ClothingFactory {
     return hatSize;
   }
 
-  public void setHatSize(String hatSize) {
+  public final void setHatSize(String hatSize) {
+    if (hatSize == null || hatSize.isBlank()) {
+      throw new IllegalArgumentException("Размер должен быть указан");
+    }
     this.hatSize = hatSize;
   }
 

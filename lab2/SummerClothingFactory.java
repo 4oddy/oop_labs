@@ -14,7 +14,10 @@ public final class SummerClothingFactory extends ClothingFactory {
     return topMaterial;
   }
 
-  public void setTopMaterial(String topMaterial) {
+  public final void setTopMaterial(String topMaterial) {
+    if (topMaterial == null || topMaterial.isBlank()) {
+      throw new IllegalArgumentException("Материал должен быть указан");
+    }
     this.topMaterial = topMaterial;
   }
 
@@ -22,7 +25,10 @@ public final class SummerClothingFactory extends ClothingFactory {
     return trousersMaterial;
   }
 
-  public void setTrousersMaterial(String trousersMaterial) {
+  public final void setTrousersMaterial(String trousersMaterial) {
+    if (trousersMaterial == null || trousersMaterial.isBlank()) {
+      throw new IllegalArgumentException("Материал должен быть указан");
+    }
     this.trousersMaterial = trousersMaterial;
   }
 
@@ -30,7 +36,10 @@ public final class SummerClothingFactory extends ClothingFactory {
     return hatMaterial;
   }
 
-  public void setHatMaterial(String hatMaterial) {
+  public final void setHatMaterial(String hatMaterial) {
+    if (hatMaterial == null || hatMaterial.isBlank()) {
+      throw new IllegalArgumentException("Материал должен быть указан");
+    }
     this.hatMaterial = hatMaterial;
   }
 
